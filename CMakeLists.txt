@@ -185,8 +185,9 @@ if(WEBP_ENABLE_WUNUSED_RESULT)
 endif()
 
 # ##############################################################################
-# Android only.
-if(ANDROID)
+# Android 32-bit ARM only. AArch64 has mandatory NEON and does not need the
+# legacy NDK cpufeatures library, which is no longer shipped by recent NDKs.
+if(ANDROID AND ANDROID_ABI STREQUAL "armeabi-v7a")
   include_directories(${ANDROID_NDK}/sources/android/cpufeatures)
   add_library(cpufeatures-webp STATIC
               ${ANDROID_NDK}/sources/android/cpufeatures/cpu-features.c)
